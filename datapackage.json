@@ -1,58 +1,217 @@
 {
-  "title": "UK Condensed SIC 2007",
-  "name": "uk-sic-2007-condensed",
-  "decription": "UK condensed standard industrial classification of economic activities (SIC) 2007 codes issued by Companies House are a subset of the codes published by the ONS whose copyright page supports an assumption of open data. Adapted from data from the Office for National Statistics licensed under the Open Government Licence v.3.0: https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic",
-  "licensces": [
-    {
-      "name": "OGL-UK-3.0",
-      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "title": "Open Government Licence 3.0 (United Kingdom)"
-    }
-  ],
-  "sources": [
-    {
-      "name": "Company registration and filing \u2013 guidance - Standard industrial classification of economic activities (SIC)",
-      "path": "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic",
-      "title": "Company registration and filing \u2013 guidance - Standard industrial classification of economic activities (SIC)"
-    }
-  ],
-  "resources": [
-    {
-      "name": "uk-sic-2007-condensed",
-      "path": "data/uk-sic-2007-condensed.csv",
-      "mediatype": "text/csv",
-      "format": "csv",
-      "bytes": 67161,
-      "schema": {
-        "fields": [
-          {
-            "name": "sic_code",
-            "type": "integer",
-            "description": ""
-          },
-          {
-            "name": "sic_description",
-            "type": "string",
-            "description": ""
-          },
-          {
-            "name": "section",
-            "type": "string",
-            "description": ""
-          },
-          {
-            "name": "section_description",
-            "type": "string",
-            "description": ""
-          },
-          {
-            "name": "sic_version",
-            "type": "string",
-            "description": ""
-          }
+ "title": "UK Industry Codes (SIC 2007, Condensed List)",
+ "name": "uk-sic-2007-condensed",
+ "description": "Manufacturing accounts for 259 of the 731 codes, more than a third, while real estate has just six. These are the condensed UK Standard Industrial Classification (SIC 2007) codes that companies use to describe their business when filing with Companies House, each with its industry section.",
+ "licenses": [
+  {
+   "name": "OGL-UK-3.0",
+   "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "title": "Open Government Licence 3.0 (United Kingdom)"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Company registration and filing – guidance - Standard industrial classification of economic activities (SIC)",
+   "path": "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic",
+   "title": "Company registration and filing – guidance - Standard industrial classification of economic activities (SIC)"
+  }
+ ],
+ "resources": [
+  {
+   "name": "uk-sic-2007-condensed",
+   "path": "data/uk-sic-2007-condensed.csv",
+   "mediatype": "text/csv",
+   "format": "csv",
+   "bytes": 67161,
+   "schema": {
+    "fields": [
+     {
+      "name": "sic_code",
+      "type": "integer",
+      "description": ""
+     },
+     {
+      "name": "sic_description",
+      "type": "string",
+      "description": ""
+     },
+     {
+      "name": "section",
+      "type": "string",
+      "description": ""
+     },
+     {
+      "name": "section_description",
+      "type": "string",
+      "description": ""
+     },
+     {
+      "name": "sic_version",
+      "type": "string",
+      "description": ""
+     }
+    ]
+   }
+  }
+ ],
+ "collection": "reference-data",
+ "views": [
+  {
+   "name": "codes-by-section",
+   "title": "Manufacturing takes more than a third of the UK's 731 industry codes",
+   "resources": [
+    "uk-sic-2007-condensed"
+   ],
+   "specType": "vega-lite",
+   "spec": {
+    "width": "container",
+    "height": 420,
+    "transform": [
+     {
+      "aggregate": [
+       {
+        "op": "count",
+        "as": "codes"
+       }
+      ],
+      "groupby": [
+       "section"
+      ]
+     },
+     {
+      "lookup": "section",
+      "from": {
+       "data": {
+        "values": [
+         {
+          "section": "A",
+          "industry": "Agriculture, forestry and fishing"
+         },
+         {
+          "section": "B",
+          "industry": "Mining and quarrying"
+         },
+         {
+          "section": "C",
+          "industry": "Manufacturing"
+         },
+         {
+          "section": "D",
+          "industry": "Electricity and gas supply"
+         },
+         {
+          "section": "E",
+          "industry": "Water supply and waste"
+         },
+         {
+          "section": "F",
+          "industry": "Construction"
+         },
+         {
+          "section": "G",
+          "industry": "Wholesale and retail trade"
+         },
+         {
+          "section": "H",
+          "industry": "Transport and storage"
+         },
+         {
+          "section": "I",
+          "industry": "Accommodation and food"
+         },
+         {
+          "section": "J",
+          "industry": "Information and communication"
+         },
+         {
+          "section": "K",
+          "industry": "Finance and insurance"
+         },
+         {
+          "section": "L",
+          "industry": "Real estate"
+         },
+         {
+          "section": "M",
+          "industry": "Professional and scientific"
+         },
+         {
+          "section": "N",
+          "industry": "Administrative and support"
+         },
+         {
+          "section": "O",
+          "industry": "Public administration and defence"
+         },
+         {
+          "section": "P",
+          "industry": "Education"
+         },
+         {
+          "section": "Q",
+          "industry": "Health and social work"
+         },
+         {
+          "section": "R",
+          "industry": "Arts and recreation"
+         },
+         {
+          "section": "S",
+          "industry": "Other services"
+         },
+         {
+          "section": "T",
+          "industry": "Households as employers"
+         },
+         {
+          "section": "U",
+          "industry": "Extraterritorial organisations"
+         }
         ]
+       },
+       "key": "section",
+       "fields": [
+        "industry"
+       ]
       }
+     }
+    ],
+    "mark": {
+     "type": "bar",
+     "color": "#111827"
+    },
+    "encoding": {
+     "y": {
+      "field": "industry",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+       "title": null,
+       "labelLimit": 260
+      }
+     },
+     "x": {
+      "field": "codes",
+      "type": "quantitative",
+      "axis": {
+       "title": "Industry codes",
+       "format": "d"
+      }
+     },
+     "tooltip": [
+      {
+       "field": "industry",
+       "type": "nominal",
+       "title": "Section"
+      },
+      {
+       "field": "codes",
+       "type": "quantitative",
+       "title": "Codes"
+      }
+     ]
     }
-  ],
-  "collection": "reference-data"
+   }
+  }
+ ]
 }

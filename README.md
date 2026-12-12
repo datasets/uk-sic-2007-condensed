@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/uk-sic-2007-condensed"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-UK condensed standard industrial classification of economic activities (SIC) 2007 codes
+Manufacturing accounts for 259 of the 731 codes, more than a third, while real estate has just six. These are the condensed UK Standard Industrial Classification (SIC 2007) codes that companies use to describe their business when filing with Companies House, each with its industry section.
 
 ## Data
 
