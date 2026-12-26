@@ -4,15 +4,15 @@ Manufacturing accounts for 259 of the 731 codes, more than a third, while real e
 
 ## Data
 
-List of the Office of National Statistics (ONS) codes for classifying economic activity of business establishments and other standard units. Only codes in the condensed list can be used on a company's annual return. SIC 2007 was adopted from 1st January 2008.
+List of the Office for National Statistics (ONS) codes for the economic activity of businesses, in the condensed version that Companies House accepts. Only codes in the condensed list can be used in filings to Companies House. SIC 2007 was adopted from 1 January 2008, and this was still the list Companies House gave in December 2026.
 
-### Notes
-
-UK condensed SIC 2007 codes issued by [Companies House](https://www.gov.uk/government/organisations/companies-house) are a subset of the codes published by the [ONS](http://www.ons.gov.uk/) whose [copyright page](http://www.ons.gov.uk/ons/site-information/information/creative-commons-license/index.html) supports an assumption of open data.
+Codes have five digits, and the first is 0 for farming, fishing and mining, so read `sic_code` as text. Two codes are for companies that don't trade: 74990 (non-trading) and 99999 (dormant).
 
 ## Preparation
 
-The [Condensed SIC list](https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/376462/condensedSICList.pdf) was downloaded and converted using [PDFMiner](http://www.unixuser.org/~euske/python/pdfminer/) `pdf2txt.py -c UTF-8 -o condensedSICList.txt condensedSICList.pdf`. The text file was edited programmitically `find /v /c "" condensedSICList.txt` and manually, then sanity checked against [Nathan Pitman's Sic-Codes CSV](https://github.com/nathanpitman/sic-codes/blob/master/2007/sic_codes.csv). An error with code 14200 appended code 14190 was corrected.
+Codes and descriptions are those of the [condensed SIC list in CSV format](https://assets.publishing.service.gov.uk/media/5a7f8639e5274a2e87db65e1/SIC07_CH_condensed_list_en.csv) on the [Companies House page](https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic). The section letter and name were added from the structure of SIC 2007.
+
+Before December 2026 this file dropped the first 0 from 56 codes, had stray words at the end of a few descriptions and cut five section names short.
 
 ## License
 

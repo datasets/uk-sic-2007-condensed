@@ -22,33 +22,33 @@
    "path": "data/uk-sic-2007-condensed.csv",
    "mediatype": "text/csv",
    "format": "csv",
-   "bytes": 67161,
+   "bytes": 68164,
    "schema": {
     "fields": [
      {
       "name": "sic_code",
-      "type": "integer",
-      "description": ""
+      "type": "string",
+      "description": "Five-digit SIC 2007 code; codes for farming and mining start with 0, so read it as text"
      },
      {
       "name": "sic_description",
       "type": "string",
-      "description": ""
+      "description": "What the business does, as worded by Companies House"
      },
      {
       "name": "section",
       "type": "string",
-      "description": ""
+      "description": "Section letter, A to U"
      },
      {
       "name": "section_description",
       "type": "string",
-      "description": ""
+      "description": "Name of the section"
      },
      {
       "name": "sic_version",
       "type": "string",
-      "description": ""
+      "description": "Version of the classification"
      }
     ]
    }
