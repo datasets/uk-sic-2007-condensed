@@ -57,6 +57,174 @@
  "collection": "reference-data",
  "views": [
   {
+   "name": "software-codes",
+   "title": "Making textiles gets 13 UK industry codes; software and IT services get just five",
+   "description": "Codes a company can choose from in some of the industries on the list. Farming has 32, among them one for camels.",
+   "resources": [
+    "uk-sic-2007-condensed"
+   ],
+   "specType": "vega-lite",
+   "spec": {
+    "width": "container",
+    "height": 330,
+    "config": {
+     "view": {
+      "stroke": null
+     },
+     "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "labelColor": "#4b5563",
+      "titleColor": "#4b5563",
+      "gridColor": "#e5e7eb",
+      "domainColor": "#d1d5db",
+      "tickColor": "#d1d5db"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "slice(pad(toString(datum.sic_code), 5, '0', 'left'), 0, 2)",
+      "as": "k"
+     },
+     {
+      "aggregate": [
+       {
+        "op": "count",
+        "as": "n"
+       }
+      ],
+      "groupby": [
+       "k"
+      ]
+     },
+     {
+      "lookup": "k",
+      "from": {
+       "data": {
+        "values": [
+         {
+          "k": "01",
+          "name": "Farming"
+         },
+         {
+          "k": "10",
+          "name": "Making food"
+         },
+         {
+          "k": "28",
+          "name": "Making machinery"
+         },
+         {
+          "k": "24",
+          "name": "Making metals"
+         },
+         {
+          "k": "13",
+          "name": "Making textiles"
+         },
+         {
+          "k": "14",
+          "name": "Making clothes"
+         },
+         {
+          "k": "68",
+          "name": "Real estate"
+         },
+         {
+          "k": "62",
+          "name": "Software and IT"
+         }
+        ]
+       },
+       "key": "k",
+       "fields": [
+        "name"
+       ]
+      }
+     },
+     {
+      "filter": "isValid(datum.name)"
+     }
+    ],
+    "encoding": {
+     "y": {
+      "field": "name",
+      "type": "nominal",
+      "sort": {
+       "field": "n",
+       "op": "max",
+       "order": "descending"
+      },
+      "axis": {
+       "title": null,
+       "labelLimit": 190,
+       "ticks": false,
+       "domain": false,
+       "labelFontSize": 13
+      }
+     },
+     "x": {
+      "field": "n",
+      "type": "quantitative",
+      "axis": null,
+      "scale": {
+       "domain": [
+        0,
+        36
+       ],
+       "nice": false
+      }
+     }
+    },
+    "layer": [
+     {
+      "mark": {
+       "type": "bar"
+      },
+      "encoding": {
+       "color": {
+        "condition": {
+         "test": "indexof([\"62\"], datum.k) >= 0",
+         "value": "#f97316"
+        },
+        "value": "#9ca3af"
+       },
+       "tooltip": [
+        {
+         "field": "name",
+         "type": "nominal",
+         "title": "Industry"
+        },
+        {
+         "field": "n",
+         "type": "quantitative",
+         "format": ",d",
+         "title": "Count"
+        }
+       ]
+      }
+     },
+     {
+      "mark": {
+       "type": "text",
+       "align": "left",
+       "dx": 5,
+       "fontSize": 13,
+       "color": "#111827"
+      },
+      "encoding": {
+       "text": {
+        "field": "n",
+        "type": "quantitative",
+        "format": ",d"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
    "name": "codes-by-section",
    "title": "Manufacturing takes more than a third of the UK's 731 industry codes",
    "resources": [
