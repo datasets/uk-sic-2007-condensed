@@ -1,7 +1,7 @@
 {
  "title": "UK Industry Codes (SIC 2007, Condensed List)",
  "name": "uk-sic-2007-condensed",
- "description": "Manufacturing accounts for 259 of the 731 codes, more than a third, while real estate has just six. These are the condensed UK Standard Industrial Classification (SIC 2007) codes that companies use to describe their business when filing with Companies House, each with its industry section.",
+ "description": "A British company can register as a camel farmer, code 01440, or a space transport firm, code 51220. Real estate gets just six of the 731 codes; manufacturing gets 259. These are the condensed UK Standard Industrial Classification (SIC 2007) codes that companies use to describe their business when filing with Companies House, each with its industry section.",
  "licenses": [
   {
    "name": "OGL-UK-3.0",
